@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TAREA DE MENDIGUETE GUZMAN ALEXANDER</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #2b5876, #4e4376);
+    color: #fff;
+    text-align: center;
+    padding: 40px;
+  }
+  .game {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 40px;
+  }
+  .player {
+    background: #fff;
+    color: #000;
+    border-radius: 10px;
+    padding: 20px;
+    width: 220px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+  img {
+    width: 150px;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid #333;
+  }
+  button {
+    margin-top: 15px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #28a745;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button:hover { background-color: #218838; }
+  #resultado {
+    font-size: 24px;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+<h1> JUEGO DE CARTAS PARA 2 JUGADORES </h1>
+<div class="game">
+  <div class="player" id="jugador1">
+    <h2>Jugador 1</h2>
+    <img id="carta1" src="cartas/red_back.png" alt="Carta 1" />
+    <button onclick="mostrarCarta(1)">Mostrar carta</button>
+  </div>
+  <div class="player" id="jugador2">
+    <h2>Jugador 2</h2>
+    <img id="carta2" src="cartas/red_back.png" alt="Carta 2" />
+    <button onclick="mostrarCarta(2)">Mostrar carta</button>
+  </div>
+</div>
+<div id="resultado"></div>
+<button onclick="reiniciarJuego()" style="margin-top:20px; background-color:#007bff;">Reiniciar</button>
+
+<script>
+const palos = ['C', 'D', 'H', 'S']; 
+const valores = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+let mazo = [];
+let cartasJugadas = {};
+
+function crearMazo() {
+  mazo = [];
+  for (let palo of palos) {
+    for (let valor of valores) {
+      mazo.push({ valor, palo });
+    }
+  }
+}
+
+function sacarCarta() {
+  if (mazo.length === 0) crearMazo();
+  const indice = Math.floor(Math.random() * mazo.length);
+  return mazo.splice(indice, 1)[0];
+}
+
+function valorNumerico(carta) {
+  const valoresOrden = {'2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'10':10,'J':11,'Q':12,'K':13,'A':14};
+  return valoresOrden[carta.valor];
+}
+
+function mostrarCarta(jugador) {
+  const carta = sacarCarta();
+  cartasJugadas[`jugador${jugador}`] = carta;
+
+  const cartaImg = document.getElementById(`carta${jugador}`);
+  cartaImg.src = `cartas/${carta.valor}${carta.palo}.png`;
+  cartaImg.alt = `${carta.valor}${carta.palo}`;
+
+  if (cartasJugadas.jugador1 && cartasJugadas.jugador2) determinarGanador();
+}
+
+function determinarGanador() {
+  const v1 = valorNumerico(cartasJugadas.jugador1);
+  const v2 = valorNumerico(cartasJugadas.jugador2);
+  let resultado = '';
+
+  if (v1 > v2) resultado = ' ¡Jugador 1 gana!';
+  else if (v2 > v1) resultado = ' ¡Jugador 2 gana!';
+  else resultado = ' ¡Empate!';
+
+  document.getElementById('resultado').textContent = resultado;
+}
+
+function reiniciarJuego() {
+  crearMazo();
+  cartasJugadas = {};
+  document.getElementById('carta1').src = 'cartas/red_back.png';
+  document.getElementById('carta2').src = 'cartas/red_back.png';
+  document.getElementById('resultado').textContent = '';
+}
+
+crearMazo();
+</script>
+</body>
+</html>
